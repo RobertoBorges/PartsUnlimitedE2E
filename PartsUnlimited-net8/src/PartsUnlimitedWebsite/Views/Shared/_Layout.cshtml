@@ -1,0 +1,152 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] – Parts Unlimited</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/PartsUnlimitedWebsite.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <!-- Top header with logo and search -->
+        <div class="top-header">
+            <div class="container">
+                <!-- Logo section -->
+                <div class="d-flex justify-content-between align-items-center">
+                    <a class="site-logo" asp-controller="Home" asp-action="Index">
+                        <img src="~/images/unlimited_logo.png" alt="Parts Unlimited logo" />
+                        <div class="logo-text">
+                            <h1>Parts Unlimited</h1>
+                            <h2>a Fabrikam subsidiary</h2>
+                        </div>
+                    </a>
+                    
+                    <!-- Search and buttons section -->
+                    <div class="header-actions">
+                        <div class="search-section">
+                            <form asp-controller="Search" asp-action="Index" method="get" class="search-form">
+                                <input type="text" name="q" class="search-input" placeholder="Keyword" value="@ViewBag.SearchQuery" />
+                                <button type="submit" class="search-button">
+                                    <i class="bi bi-search"></i>
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <div class="header-buttons">
+                            <a class="header-btn home-btn" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-house-door"></i>
+                            </a>
+                            <a class="header-btn cart-btn" asp-controller="ShoppingCart" asp-action="Index">
+                                <i class="bi bi-cart"></i>
+                            </a>
+                            <div class="header-btn-container">
+                                <partial name="_LoginPartial" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bottom links -->
+                <div class="header-links">
+                    <div class="text-end">
+                        <a asp-controller="Home" asp-action="Index">Search</a>
+                        <span class="separator">|</span>
+                        <a asp-controller="Home" asp-action="Index">Home</a>
+                        <span class="separator">|</span>
+                        <a asp-controller="ShoppingCart" asp-action="Index">Cart</a>
+                        <span class="separator">|</span>
+                        <span class="login-link-container">
+                            @if (User.Identity?.IsAuthenticated == true)
+                            {
+                                <a asp-area="MicrosoftIdentity" asp-controller="Account" asp-action="SignOut">Sign Out</a>
+                            }
+                            else
+                            {
+                                <a asp-area="MicrosoftIdentity" asp-controller="Account" asp-action="SignIn">Sign In</a>
+                            }
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Categories -->
+    <div class="category-nav">
+        <div class="container">
+            <ul class="category-menu">
+                <li><a asp-controller="Category" asp-action="Details" asp-route-id="1">Brakes</a></li>
+                <li><a asp-controller="Category" asp-action="Details" asp-route-id="2">Lighting</a></li>
+                <li><a asp-controller="Category" asp-action="Details" asp-route-id="3">Wheels & Tires</a></li>
+                <li><a asp-controller="Category" asp-action="Details" asp-route-id="4">Batteries</a></li>
+                <li><a asp-controller="Category" asp-action="Details" asp-route-id="5">Oil</a></li>
+                <li><a asp-controller="Category" asp-action="Details" asp-route-id="6">More</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- New Arrival Banner -->
+    <div class="new-arrival-banner">
+        <div class="container">
+            <span class="announcement"><i class="bi bi-megaphone"></i> New Arrival : Bugeye Headlights (2 Pack)</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="container py-5">
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <h5 class="text-white">Site Menu</h5>
+                    <ul class="list-unstyled">
+                        <li><a class="text-white-50" asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li><a class="text-white-50" asp-controller="Category" asp-action="Index">Browse</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="text-white">Account</h5>
+                    <ul class="list-unstyled">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li><a class="text-white-50" asp-controller="Orders" asp-action="Index">My Orders</a></li>
+                            <li><a class="text-white-50" asp-area="MicrosoftIdentity" asp-controller="Account" asp-action="SignOut">Sign Out</a></li>
+                        }
+                        else
+                        {
+                            <li><a class="text-white-50" asp-area="MicrosoftIdentity" asp-controller="Account" asp-action="SignIn">Sign In</a></li>
+                        }
+                        <li><a class="text-white-50" asp-controller="ShoppingCart" asp-action="Index">Shopping Cart</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="text-white">Additional Info</h5>
+                    <ul class="list-unstyled">
+                        <li><a class="text-white-50" asp-controller="Home" asp-action="Privacy">Privacy Policy</a></li>
+                        <li><a class="text-white-50" href="#">Terms and Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="text-white">Develop</h5>
+                    <ul class="list-unstyled">
+                        <li><a class="text-white-50" href="https://github.com/Microsoft/PartsUnlimited">GitHub Source</a></li>
+                        <li><a class="text-white-50" href="#">License Agreement</a></li>
+                        <li><a class="text-white-50" href="#">ASP.NET</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

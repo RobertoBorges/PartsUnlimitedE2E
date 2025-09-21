@@ -1,0 +1,13 @@
+@model IEnumerable<PartsUnlimitedWebsite.Models.Category>
+
+<li><a class="dropdown-item" asp-controller="Category" asp-action="Index">All Categories</a></li>
+<li><hr class="dropdown-divider"></li>
+
+@foreach (var category in Model)
+{
+    <li>
+        <a class="dropdown-item" asp-controller="Category" asp-action="Details" asp-route-id="@category.CategoryId">
+            @category.Name
+        </a>
+    </li>
+}

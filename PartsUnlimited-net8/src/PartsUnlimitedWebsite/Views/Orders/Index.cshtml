@@ -1,0 +1,191 @@
+@model PartsUnlimitedWebsite.ViewModels.OrdersModel
+
+@{
+    ViewBag.Title = "Order History";
+}
+
+<div id="order-history-page" class="container-fluid py-4">
+    <section>
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="mb-4">
+                    <i class="bi bi-receipt me-2"></i>Order History
+                </h2>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <!-- Search By Date -->
+            <div class="col-lg-6">
+                <div class="card h-100">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="card-title mb-0">
+                            <i class="bi bi-calendar-range me-2"></i>Search By Date
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <form asp-action="Index" asp-controller="Orders" method="get">
+                            @if (Model.IsAdminSearch)
+                            {
+                                <div class="mb-3">
+                                    <label for="username" class="form-label">Username</label>
+                                    <input type="text" class="form-control" name="username" value="@Model.Username" placeholder="Enter username" />
+                                </div>
+                            }
+
+                            <div class="mb-3">
+                                <label for="start" class="form-label">Start Date</label>
+                                <input type="date" class="form-control" name="start" value="@Model.StartDate.ToString("yyyy-MM-dd")" />
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="end" class="form-label">End Date</label>
+                                <input type="date" class="form-control" name="end" value="@Model.EndDate.ToString("yyyy-MM-dd")" />
+                            </div>
+                            
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-search me-2"></i>Search Orders
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search By Order Number -->
+            <div class="col-lg-6">
+                <div class="card h-100">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="card-title mb-0">
+                            <i class="bi bi-hash me-2"></i>Search By Order Number
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <form asp-action="Details" asp-controller="Orders" method="get">
+                            <div class="mb-3">
+                                <label for="id" class="form-label">Order Number</label>
+                                <input type="text" class="form-control" name="id" placeholder="Enter order number" />
+                            </div>
+                            
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="bi bi-eye me-2"></i>View Order
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        @if (!string.IsNullOrEmpty(Model.InvalidOrderSearch))
+        {
+            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                <strong>Order not found:</strong> No order was found with ID "@Model.InvalidOrderSearch".
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        @if (Model.Orders.Any())
+        {
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="mb-4">Your Orders</h3>
+                </div>
+            </div>
+
+            @foreach (var order in Model.Orders)
+            {
+                <div class="card mb-4 border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-lg-3 mb-3 mb-lg-0">
+                                <div class="order-summary">
+                                    <h5 class="card-title mb-2">
+                                        <i class="bi bi-receipt-cutoff me-2 text-primary"></i>
+                                        Order #@order.OrderId
+                                    </h5>
+                                    <p class="card-text text-muted mb-2">
+                                        <i class="bi bi-calendar me-1"></i>
+                                        @order.OrderDate.ToString("MMM dd, yyyy")
+                                    </p>
+                                    <a asp-action="Details" asp-route-id="@order.OrderId" class="btn btn-outline-primary btn-sm">
+                                        <i class="bi bi-eye me-1"></i>View Details
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-lg-9">
+                                <div class="order-items">
+                                    <div class="row g-2">
+                                        @foreach (var orderDetail in order.OrderDetails?.Take(3) ?? new List<PartsUnlimitedWebsite.Models.OrderDetail>())
+                                        {
+                                            <div class="col-md-6 col-lg-4">
+                                                <div class="d-flex align-items-center p-2 bg-light rounded">
+                                                    <div class="flex-grow-1">
+                                                        <h6 class="mb-1 text-truncate">@orderDetail.Product?.Title</h6>
+                                                        <small class="text-muted">
+                                                            Qty: @orderDetail.Count × @orderDetail.UnitPrice.ToString("C")
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }
+                                        @if ((order.OrderDetails?.Count ?? 0) > 3)
+                                        {
+                                            <div class="col-md-6 col-lg-4">
+                                                <div class="d-flex align-items-center p-2 bg-secondary text-white rounded">
+                                                    <small>+@((order.OrderDetails?.Count ?? 0) - 3) more items</small>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <div class="mb-4">
+                    <i class="bi bi-inbox text-muted" style="font-size: 4rem;"></i>
+                </div>
+                <h4 class="text-muted mb-3">No Orders Found</h4>
+                <p class="text-muted mb-4">You haven't placed any orders yet, or no orders match your search criteria.</p>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-primary">
+                    <i class="bi bi-shop me-2"></i>Start Shopping
+                </a>
+            </div>
+        }
+    </section>
+</div>
+
+<style>
+    .card {
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+    
+    .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1) !important;
+    }
+    
+    .order-items .bg-light {
+        transition: background-color 0.2s ease-in-out;
+    }
+    
+    .order-items .bg-light:hover {
+        background-color: #e9ecef !important;
+    }
+    
+    .btn:hover {
+        transform: translateY(-1px);
+        transition: transform 0.2s ease-in-out;
+    }
+</style>

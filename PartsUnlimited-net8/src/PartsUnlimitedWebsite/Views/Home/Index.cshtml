@@ -1,0 +1,362 @@
+﻿@model IEnumerable<PartsUnlimitedWebsite.Models.Product>
+
+@{
+    ViewData["Title"] = "Parts Unlimited";
+}
+
+<!-- Main Hero Banner -->
+<div id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel" data-bs-interval="5000">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <div class="carousel-slide" style="background-image: url('@Url.Content("~/images/hero_image1.jpg")')">
+                <a href="@Url.Action("Details", "Category", new { id = 5 })" class="carousel-wrapper-link"></a>
+                <div class="carousel-content">
+                    <div class="carousel-text">
+                        <p class="main-text">All oil and filters</p>
+                        <p class="discount-number">50%</p>
+                        <p class="discount-text">Christmas discount</p>
+                    </div>
+                </div>
+                <div class="carousel-caption">
+                    <a href="@Url.Action("Details", "Category", new { id = 5 })" class="carousel-shop-btn">Shop Now</a>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <div class="carousel-slide" style="background-image: url('@Url.Content("~/images/hero_image2.jpg")')">
+                <a href="@Url.Action("Details", "Category", new { id = 3 })" class="carousel-wrapper-link"></a>
+                <div class="carousel-content">
+                    <div class="carousel-text">
+                        <p class="main-text">New tires</p>
+                        <ul class="features-list">
+                            <li>Improved fuel efficiency</li>
+                            <li>Superior wet weather breaking</li>
+                            <li>Added durability</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="carousel-caption">
+                    <a href="@Url.Action("Details", "Category", new { id = 3 })" class="carousel-shop-btn">Shop Now</a>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <div class="carousel-slide" style="background-image: url('@Url.Content("~/images/hero_image3.jpg")')">
+                <a href="@Url.Action("Index", "Home")" class="carousel-wrapper-link"></a>
+                <div class="carousel-content">
+                    <div class="carousel-text">
+                        <p class="main-text">Old<span class="highlight"> or </span>new</p>
+                        <p class="sub-text">Find the parts for you</p>
+                    </div>
+                </div>
+                <div class="carousel-caption">
+                    <a href="@Url.Action("Index", "Home")" class="carousel-shop-btn">Shop Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+
+<!-- Feature Boxes -->
+<div class="feature-boxes py-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="feature-box">
+                    <div class="feature-image">
+                        <img src="~/images/submenu_image1.jpg" alt="New Season Parts" class="img-fluid">
+                    </div>
+                    <div class="feature-overlay">
+                        <h3>New Season Parts</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="feature-box">
+                    <div class="feature-image">
+                        <img src="~/images/submenu_image2.jpg" alt="How to Guide" class="img-fluid">
+                    </div>
+                    <div class="feature-overlay">
+                        <h3>How to Guide</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="feature-box">
+                    <div class="feature-image">
+                        <img src="~/images/submenu_image3.jpg" alt="Understand Your Engine" class="img-fluid">
+                    </div>
+                    <div class="feature-overlay">
+                        <h3>Understand Your Engine</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="feature-box">
+                    <div class="feature-image">
+                        <img src="~/images/submenu_image4.jpg" alt="Road Trip Tips" class="img-fluid">
+                    </div>
+                    <div class="feature-overlay">
+                        <h3>Road Trip Tips</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- New Arrivals Section -->
+<div class="container mt-5">
+    <h2 class="section-title mb-4">Arrivals</h2>
+    <div class="row">
+        <div class="col-md-3">
+            <div class="arrival-product-card">
+                <div class="product-image-container">
+                    <img src="~/images/product_wheel_rim-blue.jpg" alt="Blue Performance Alloy Rim" class="img-fluid" style="width: 100%; height: 200px; object-fit: cover;">
+                </div>
+                <div class="shop-now-overlay">
+                    <a href="@Url.Action("Details", "Category", new { id = 3 })" class="shop-now-btn">
+                        <i class="bi bi-cart"></i>
+                        Shop Now
+                    </a>
+                </div>
+                <div class="product-info-footer">
+                    <div class="product-name-bg">Blue Performance Alloy Rim</div>
+                    <div class="product-price-bg">$88.99</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="arrival-product-card">
+                <div class="product-image-container">
+                    <img src="~/images/product_wheel_rim.jpg" alt="Matte Finish Rim" class="img-fluid" style="width: 100%; height: 200px; object-fit: cover;">
+                </div>
+                <div class="shop-now-overlay">
+                    <a href="@Url.Action("Details", "Category", new { id = 3 })" class="shop-now-btn">
+                        <i class="bi bi-cart"></i>
+                        Shop Now
+                    </a>
+                </div>
+                <div class="product-info-footer">
+                    <div class="product-name-bg">Matte Finish Rim</div>
+                    <div class="product-price-bg">$75.99</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="arrival-product-card">
+                <div class="product-image-container">
+                    <img src="~/images/product_lighting_lightbulb.jpg" alt="Turn Signal Light Bulb" class="img-fluid" style="width: 100%; height: 200px; object-fit: cover;">
+                </div>
+                <div class="shop-now-overlay">
+                    <a href="@Url.Action("Details", "Category", new { id = 4 })" class="shop-now-btn">
+                        <i class="bi bi-cart"></i>
+                        Shop Now
+                    </a>
+                </div>
+                <div class="product-info-footer">
+                    <div class="product-name-bg">Turn Signal Light Bulb</div>
+                    <div class="product-price-bg">$6.49</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="arrival-product-card">
+                <div class="product-image-container">
+                    <img src="~/images/product_lighting_bugeye-headlight.jpg" alt="Bugeye Headlights (2 Pack)" class="img-fluid" style="width: 100%; height: 200px; object-fit: cover;">
+                </div>
+                <div class="shop-now-overlay">
+                    <a href="@Url.Action("Details", "Category", new { id = 4 })" class="shop-now-btn">
+                        <i class="bi bi-cart"></i>
+                        Shop Now
+                    </a>
+                </div>
+                <div class="product-info-footer">
+                    <div class="product-name-bg">Bugeye Headlights (2 Pack)</div>
+                    <div class="product-price-bg">$48.99</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Top Selling Section -->
+<div class="container mt-5">
+    <h2 class="section-title mb-4">Top Selling</h2>
+    <div class="row">
+        <div class="col-md-3">
+            <div class="arrival-product-card">
+                <div class="product-image-container">
+                    <img src="~/images/product_wheel_rim-blue.jpg" alt="Blue Performance Alloy Rim" class="img-fluid" style="width: 100%; height: 200px; object-fit: cover;">
+                </div>
+                <div class="shop-now-overlay">
+                    <a href="@Url.Action("Details", "Category", new { id = 3 })" class="shop-now-btn">
+                        <i class="bi bi-cart"></i>
+                        Shop Now
+                    </a>
+                </div>
+                <div class="product-info-footer">
+                    <div class="product-name-bg">Blue Performance Alloy Rim</div>
+                    <div class="product-price-bg">$88.99</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="arrival-product-card">
+                <div class="product-image-container">
+                    <img src="~/images/product_wheel_rim.jpg" alt="Matte Finish Rim" class="img-fluid" style="width: 100%; height: 200px; object-fit: cover;">
+                </div>
+                <div class="shop-now-overlay">
+                    <a href="@Url.Action("Details", "Category", new { id = 3 })" class="shop-now-btn">
+                        <i class="bi bi-cart"></i>
+                        Shop Now
+                    </a>
+                </div>
+                <div class="product-info-footer">
+                    <div class="product-name-bg">Matte Finish Rim</div>
+                    <div class="product-price-bg">$75.99</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="arrival-product-card">
+                <div class="product-image-container">
+                    <img src="~/images/product_lighting_lightbulb.jpg" alt="Turn Signal Light Bulb" class="img-fluid" style="width: 100%; height: 200px; object-fit: cover;">
+                </div>
+                <div class="shop-now-overlay">
+                    <a href="@Url.Action("Details", "Category", new { id = 4 })" class="shop-now-btn">
+                        <i class="bi bi-cart"></i>
+                        Shop Now
+                    </a>
+                </div>
+                <div class="product-info-footer">
+                    <div class="product-name-bg">Turn Signal Light Bulb</div>
+                    <div class="product-price-bg">$6.49</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="arrival-product-card">
+                <div class="product-image-container">
+                    <img src="~/images/product_lighting_bugeye-headlight.jpg" alt="Bugeye Headlights (2 Pack)" class="img-fluid" style="width: 100%; height: 200px; object-fit: cover;">
+                </div>
+                <div class="shop-now-overlay">
+                    <a href="@Url.Action("Details", "Category", new { id = 4 })" class="shop-now-btn">
+                        <i class="bi bi-cart"></i>
+                        Shop Now
+                    </a>
+                </div>
+                <div class="product-info-footer">
+                    <div class="product-name-bg">Bugeye Headlights (2 Pack)</div>
+                    <div class="product-price-bg">$48.99</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Community Section -->
+<div class="container mt-5">
+    <h2 class="section-title mb-4">Community</h2>
+    <div class="row">
+        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+            <div class="community-post">
+                <div class="community-image">
+                    <img src="~/images/community_1.png" alt="Community Post 1" class="img-fluid">
+                </div>
+                <div class="community-content">
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus commodo tellus vitae et bibendum velit sagittis. Integer nisl augue, cursus ut tellus in, sodales porta.</p>
+                    <div class="community-footer">
+                        <div class="social-icon">
+                            <img src="~/images/facebook_icon.jpg" alt="Facebook" class="social-icon-img">
+                        </div>
+                        <div class="community-source">
+                            Facebook<br>20 September 2025
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+            <div class="community-post">
+                <div class="community-image">
+                    <img src="~/images/community_2.png" alt="Community Post 2" class="img-fluid">
+                </div>
+                <div class="community-content">
+                    <p>Donec tincidunt risus in ligula varius, feugiat placerat nisl condimentum. Quisque rutrum eleifend venenatis. Praesellus a hendrerit urna. Cras elit leo, hendrerit vel mollis nec.</p>
+                    <div class="community-footer">
+                        <div class="social-icon">
+                            <img src="~/images/facebook_icon.jpg" alt="Facebook" class="social-icon-img">
+                        </div>
+                        <div class="community-source">
+                            Facebook<br>20 September 2025
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+            <div class="community-post">
+                <div class="community-image">
+                    <img src="~/images/community_3.png" alt="Community Post 3" class="img-fluid">
+                </div>
+                <div class="community-content">
+                    <p>Aenean vestibulum non lacus non molestie. Curabitur maximus interdum magna, ullamcorper facilisis tellus fermentum eu. Pellentesque iaculis enim ac vestibulum mollis.</p>
+                    <div class="community-footer">
+                        <div class="social-icon">
+                            <img src="~/images/facebook_icon.jpg" alt="Facebook" class="social-icon-img">
+                        </div>
+                        <div class="community-source">
+                            Facebook<br>20 September 2025
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+            <div class="community-post">
+                <div class="community-image">
+                    <img src="~/images/community_4.png" alt="Community Post 4" class="img-fluid">
+                </div>
+                <div class="community-content">
+                    <p>Ut consectetur sed justo vel convallis. Vestibulum quis metus leo. Nulla hendrerit pharetra dui, vel suscipit lectus elementum sit amet. Nam dolor turpis, sodales non mi nec.</p>
+                    <div class="community-footer">
+                        <div class="social-icon">
+                            <img src="~/images/facebook_icon.jpg" alt="Facebook" class="social-icon-img">
+                        </div>
+                        <div class="community-source">
+                            Facebook<br>20 September 2025
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize carousel
+            var heroCarousel = new bootstrap.Carousel(document.getElementById('heroCarousel'), {
+                interval: 5000,
+                wrap: true,
+                keyboard: true,
+                pause: 'hover'
+            });
+        });
+    </script>
+}

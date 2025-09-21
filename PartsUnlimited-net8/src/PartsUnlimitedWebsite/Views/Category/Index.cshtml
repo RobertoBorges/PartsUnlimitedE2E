@@ -1,0 +1,54 @@
+@model IEnumerable<PartsUnlimitedWebsite.Models.Category>
+
+@{
+    ViewData["Title"] = "Browse Categories";
+}
+
+<div class="container mt-4">
+    <h2 class="section-title mb-4">Browse Categories</h2>
+    
+    <div class="row">
+        @foreach (var category in Model)
+        {
+            <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-4">
+                <div class="category-card">
+                    <a href="@Url.Action("Browse", "Category", new { id = category.CategoryId })" title="@category.Name" class="category-link">
+                        <div class="category-image-container">
+                            @if (!string.IsNullOrEmpty(category.ImageUrl))
+                            {
+                                <img src="~/images/@category.ImageUrl" alt="@category.Name" class="img-fluid category-image">
+                            }
+                            else
+                            {
+                                <div class="category-placeholder">
+                                    <i class="bi bi-grid-3x3-gap-fill"></i>
+                                </div>
+                            }
+                        </div>
+                        <div class="category-info">
+                            <h5 class="category-name">@category.Name</h5>
+                            @if (!string.IsNullOrEmpty(category.Description))
+                            {
+                                <p class="category-description">@category.Description</p>
+                            }
+                        </div>
+                        <div class="category-overlay">
+                            <div class="browse-now">
+                                <i class="bi bi-grid-3x3-gap"></i>
+                                <span>Browse Products</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+    
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info" role="alert">
+            <h4 class="alert-heading">No categories available</h4>
+            <p>We're currently updating our product categories. Please check back soon!</p>
+        </div>
+    }
+</div>

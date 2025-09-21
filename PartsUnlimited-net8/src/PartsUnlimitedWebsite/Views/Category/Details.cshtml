@@ -1,0 +1,45 @@
+@model PartsUnlimitedWebsite.ViewModels.CategoryViewModel
+
+@{
+    ViewData["Title"] = Model.Category.Name;
+}
+
+<h1 class="category-title">@Model.Category.Name</h1>
+
+@if (!string.IsNullOrEmpty(Model.Category.Description))
+{
+    <div class="category-description mb-4">@Model.Category.Description</div>
+}
+
+<div class="row">
+    @if (Model.Products.Any())
+    {
+        @foreach (var product in Model.Products)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="product-item">
+                    <div class="product-image">
+                        @if (!string.IsNullOrEmpty(product.ImageUrl))
+                        {
+                            <img src="@product.ImageUrl" alt="@product.Title" class="img-fluid">
+                        }
+                        else 
+                        {
+                            <div class="no-image">No image available</div>
+                        }
+                    </div>
+                    <div class="product-info text-center">
+                        <h3 class="product-name">@product.Title</h3>
+                        <div class="product-price">@product.Price.ToString("C")</div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12">
+            <p>No products found in this category.</p>
+        </div>
+    }
+</div>

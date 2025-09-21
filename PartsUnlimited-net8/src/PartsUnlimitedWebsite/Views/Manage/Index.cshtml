@@ -1,0 +1,152 @@
+@model PartsUnlimitedWebsite.ViewModels.UserProfileViewModel
+
+@{
+    ViewBag.Title = "My Account";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-3">
+            <!-- Account Navigation -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Account Management</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a asp-action="Index" class="list-group-item list-group-item-action active">
+                        <i class="fas fa-user me-2"></i> Profile Overview
+                    </a>
+                    <a asp-action="Profile" class="list-group-item list-group-item-action">
+                        <i class="fas fa-edit me-2"></i> Edit Profile
+                    </a>
+                    <a asp-action="Security" class="list-group-item list-group-item-action">
+                        <i class="fas fa-shield-alt me-2"></i> Security
+                    </a>
+                    <a asp-action="Preferences" class="list-group-item list-group-item-action">
+                        <i class="fas fa-cog me-2"></i> Preferences
+                    </a>
+                    <a asp-action="Orders" class="list-group-item list-group-item-action">
+                        <i class="fas fa-shopping-bag me-2"></i> My Orders
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a asp-action="DeletePersonalData" class="list-group-item list-group-item-action text-danger">
+                        <i class="fas fa-trash me-2"></i> Delete Account
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            @if (TempData["StatusMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["StatusMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <!-- Profile Overview -->
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">Profile Overview</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h5 class="text-primary">@Model.DisplayName</h5>
+                            <p class="text-muted mb-1">@Model.Email</p>
+                            @if (!string.IsNullOrEmpty(Model.JobTitle))
+                            {
+                                <p class="text-muted mb-1">@Model.JobTitle</p>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.Department))
+                            {
+                                <p class="text-muted mb-3">@Model.Department</p>
+                            }
+                            
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <strong>Account Type:</strong><br>
+                                    <span class="badge bg-primary">@Model.AccountType</span>
+                                </div>
+                                @if (Model.LastSignIn.HasValue)
+                                {
+                                    <div class="col-sm-6">
+                                        <strong>Last Sign In:</strong><br>
+                                        <span class="text-muted">@Model.LastSignIn.Value.ToString("MMM dd, yyyy 'at' h:mm tt")</span>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <div class="mb-3">
+                                <i class="fas fa-user-circle fa-5x text-muted"></i>
+                            </div>
+                            <small class="text-muted">Profile managed by Microsoft Entra ID</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Statistics -->
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h3 class="text-primary">@Model.TotalOrders</h3>
+                            <p class="card-text">Total Orders</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h3 class="text-success">@Model.TotalSpent.ToString("C")</h3>
+                            <p class="card-text">Total Spent</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h3 class="text-info">@Model.ItemsInCart</h3>
+                            <p class="card-text">Items in Cart</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <a asp-action="Orders" class="btn btn-outline-primary btn-block w-100">
+                                <i class="fas fa-shopping-bag me-2"></i> View My Orders
+                            </a>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <a asp-controller="ShoppingCart" asp-action="Index" class="btn btn-outline-success btn-block w-100">
+                                <i class="fas fa-shopping-cart me-2"></i> View Shopping Cart
+                            </a>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <a asp-action="Preferences" class="btn btn-outline-info btn-block w-100">
+                                <i class="fas fa-cog me-2"></i> Update Preferences
+                            </a>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <a asp-action="Security" class="btn btn-outline-warning btn-block w-100">
+                                <i class="fas fa-shield-alt me-2"></i> Security Settings
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

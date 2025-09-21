@@ -250,3 +250,23 @@ paket-files/
 # JetBrains Rider
 .idea/
 *.sln.iml
+
+# Security - Sensitive configuration files
+appsettings.Production.json
+appsettings.Staging.json
+**/appsettings.Local.json
+**/appsettings.*.Local.json
+*.secrets.json
+.env
+.env.local
+.env.production
+.env.staging
+
+# Azure related secrets
+azure.conf
+*.azureauth
+*.publishsettings
+
+# Connection strings and API keys
+connectionstrings.json
+apikeys.json

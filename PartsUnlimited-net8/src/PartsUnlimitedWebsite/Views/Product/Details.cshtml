@@ -1,0 +1,50 @@
+@model PartsUnlimitedWebsite.Models.Product
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6">
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" class="img-fluid" alt="@Model.Title">
+            }
+            else
+            {
+                <div class="text-center p-5 bg-light">
+                    <p>No image available</p>
+                </div>
+            }
+        </div>
+        <div class="col-md-6">
+            <h1>@Model.Title</h1>
+            <p class="lead">@Model.Price.ToString("C")</p>
+            
+            <div class="mb-3">
+                <h4>Description</h4>
+                <p>@Model.Description</p>
+            </div>
+            
+            <div class="mb-3">
+                <h4>Product Details</h4>
+                <ul class="list-group">
+                    <li class="list-group-item">SKU: @Model.Sku</li>
+                    <li class="list-group-item">Inventory: @(Model.Inventory > 0 ? $"{Model.Inventory} in stock" : "Out of stock")</li>
+                    <li class="list-group-item">Created: @Model.Created.ToString("d")</li>
+                </ul>
+            </div>
+            
+            <form asp-controller="ShoppingCart" asp-action="AddToCart" method="post">
+                <input type="hidden" name="id" value="@Model.ProductId" />
+                <div class="mb-3">
+                    <label for="quantity" class="form-label">Quantity</label>
+                    <input type="number" class="form-control" id="quantity" name="quantity" value="1" min="1" max="@Model.Inventory" style="width: 80px;">
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg">Add to Cart</button>
+                <a asp-controller="Category" asp-action="Browse" asp-route-id="@Model.CategoryId" class="btn btn-outline-secondary btn-lg">Back to Category</a>
+            </form>
+        </div>
+    </div>
+</div>

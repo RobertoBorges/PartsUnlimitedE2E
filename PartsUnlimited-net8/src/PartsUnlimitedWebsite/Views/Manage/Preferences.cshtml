@@ -1,0 +1,186 @@
+@model PartsUnlimitedWebsite.ViewModels.UserPreferencesViewModel
+
+@{
+    ViewBag.Title = "User Preferences";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-3">
+            <!-- Account Navigation -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Account Management</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a asp-action="Index" class="list-group-item list-group-item-action">
+                        <i class="fas fa-user me-2"></i> Profile Overview
+                    </a>
+                    <a asp-action="Profile" class="list-group-item list-group-item-action">
+                        <i class="fas fa-edit me-2"></i> Edit Profile
+                    </a>
+                    <a asp-action="Security" class="list-group-item list-group-item-action">
+                        <i class="fas fa-shield-alt me-2"></i> Security
+                    </a>
+                    <a asp-action="Preferences" class="list-group-item list-group-item-action active">
+                        <i class="fas fa-cog me-2"></i> Preferences
+                    </a>
+                    <a asp-action="Orders" class="list-group-item list-group-item-action">
+                        <i class="fas fa-shopping-bag me-2"></i> My Orders
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a asp-action="DeletePersonalData" class="list-group-item list-group-item-action text-danger">
+                        <i class="fas fa-trash me-2"></i> Delete Account
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            @if (TempData["StatusMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["StatusMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <form asp-action="Preferences" method="post">
+                @Html.AntiForgeryToken()
+                
+                <!-- Notification Preferences -->
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="mb-0">Notification Preferences</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-check mb-3">
+                                    @Html.CheckBoxFor(m => m.EmailNotifications, new { @class = "form-check-input" })
+                                    @Html.LabelFor(m => m.EmailNotifications, new { @class = "form-check-label" })
+                                    <small class="form-text text-muted d-block">Receive general email notifications</small>
+                                </div>
+
+                                <div class="form-check mb-3">
+                                    @Html.CheckBoxFor(m => m.OrderStatusUpdates, new { @class = "form-check-input" })
+                                    @Html.LabelFor(m => m.OrderStatusUpdates, new { @class = "form-check-label" })
+                                    <small class="form-text text-muted d-block">Get notified about order status changes</small>
+                                </div>
+
+                                <div class="form-check mb-3">
+                                    @Html.CheckBoxFor(m => m.ProductRecommendations, new { @class = "form-check-input" })
+                                    @Html.LabelFor(m => m.ProductRecommendations, new { @class = "form-check-label" })
+                                    <small class="form-text text-muted d-block">Receive personalized product recommendations</small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-check mb-3">
+                                    @Html.CheckBoxFor(m => m.MarketingEmails, new { @class = "form-check-input" })
+                                    @Html.LabelFor(m => m.MarketingEmails, new { @class = "form-check-label" })
+                                    <small class="form-text text-muted d-block">Receive promotional offers and marketing emails</small>
+                                </div>
+
+                                <div class="form-check mb-3">
+                                    @Html.CheckBoxFor(m => m.WeeklyNewsletter, new { @class = "form-check-input" })
+                                    @Html.LabelFor(m => m.WeeklyNewsletter, new { @class = "form-check-label" })
+                                    <small class="form-text text-muted d-block">Subscribe to our weekly newsletter</small>
+                                </div>
+
+                                <div class="form-check mb-3">
+                                    @Html.CheckBoxFor(m => m.SmsNotifications, new { @class = "form-check-input" })
+                                    @Html.LabelFor(m => m.SmsNotifications, new { @class = "form-check-label" })
+                                    <small class="form-text text-muted d-block">Receive SMS notifications for urgent updates</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Regional Preferences -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h4 class="mb-0">Regional Preferences</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    @Html.LabelFor(m => m.LanguagePreference, new { @class = "form-label" })
+                                    @Html.DropDownListFor(m => m.LanguagePreference, new SelectList(new[]
+                                    {
+                                        new { Value = "en-US", Text = "English (US)" },
+                                        new { Value = "en-GB", Text = "English (UK)" },
+                                        new { Value = "es-ES", Text = "Español" },
+                                        new { Value = "fr-FR", Text = "Français" },
+                                        new { Value = "de-DE", Text = "Deutsch" },
+                                        new { Value = "pt-BR", Text = "Português (Brasil)" }
+                                    }, "Value", "Text"), new { @class = "form-select" })
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    @Html.LabelFor(m => m.CurrencyPreference, new { @class = "form-label" })
+                                    @Html.DropDownListFor(m => m.CurrencyPreference, new SelectList(new[]
+                                    {
+                                        new { Value = "USD", Text = "US Dollar ($)" },
+                                        new { Value = "EUR", Text = "Euro (€)" },
+                                        new { Value = "GBP", Text = "British Pound (£)" },
+                                        new { Value = "CAD", Text = "Canadian Dollar (C$)" },
+                                        new { Value = "AUD", Text = "Australian Dollar (A$)" },
+                                        new { Value = "BRL", Text = "Brazilian Real (R$)" }
+                                    }, "Value", "Text"), new { @class = "form-select" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Privacy Settings -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h4 class="mb-0">Privacy Settings</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-info" role="alert">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Privacy Notice:</strong> Your personal data is protected according to our privacy policy. We use this information to provide better service and relevant communications based on your preferences.
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-12">
+                                <p><strong>Data we collect:</strong></p>
+                                <ul class="small text-muted">
+                                    <li>Account information from Microsoft Entra ID</li>
+                                    <li>Order history and preferences</li>
+                                    <li>Shopping behavior to improve recommendations</li>
+                                    <li>Communication preferences</li>
+                                </ul>
+                                
+                                <p class="mt-3">
+                                    <a href="#" class="btn btn-outline-secondary btn-sm me-2">
+                                        <i class="fas fa-download me-1"></i> Download My Data
+                                    </a>
+                                    <a asp-action="DeletePersonalData" class="btn btn-outline-danger btn-sm">
+                                        <i class="fas fa-trash me-1"></i> Delete My Account
+                                    </a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Save Button -->
+                <div class="mt-4 mb-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-2"></i> Save Preferences
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary ms-2">
+                        <i class="fas fa-times me-2"></i> Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

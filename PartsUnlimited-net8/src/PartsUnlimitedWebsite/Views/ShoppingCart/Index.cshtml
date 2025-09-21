@@ -1,0 +1,85 @@
+@model List<PartsUnlimitedWebsite.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Shopping Cart";
+}
+
+<h1>Shopping Cart</h1>
+
+@if (Model != null && Model.Any())
+{
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @if (item.Product != null)
+                            {
+                                <div class="d-flex align-items-center">
+                                    @if (!string.IsNullOrEmpty(item.Product.ProductArtUrl))
+                                    {
+                                        <img src="@item.Product.ProductArtUrl" class="img-thumbnail me-3" style="max-width: 75px;" alt="@item.Product.Title">
+                                    }
+                                    <div>
+                                        <h5 class="mb-0">@item.Product.Title</h5>
+                                        <small class="text-muted">SKU: @item.Product.SkuNumber</small>
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <span>Unknown Product</span>
+                            }
+                        </td>
+                        <td>@(item.Product != null ? item.Product.Price.ToString("C") : "N/A")</td>
+                        <td>@item.Count</td>
+                        <td>@(item.Product != null ? (item.Product.Price * item.Count).ToString("C") : "N/A")</td>
+                        <td>
+                            <a asp-action="RemoveFromCart" asp-route-id="@item.CartItemId" class="btn btn-sm btn-danger">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3" class="text-end"><strong>Total:</strong></td>
+                    <td>
+                        @{
+                            var total = Model.Sum(c => c.Product != null ? c.Count * c.Product.Price : 0);
+                            @total.ToString("C")
+                        }
+                    </td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <div class="d-flex justify-content-between mt-4">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Continue Shopping
+        </a>
+        <a asp-controller="Order" asp-action="Checkout" class="btn btn-success">
+            Proceed to Checkout <i class="bi bi-arrow-right"></i>
+        </a>
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i> Your cart is empty. <a asp-controller="Home" asp-action="Index">Continue shopping</a>.
+    </div>
+}
