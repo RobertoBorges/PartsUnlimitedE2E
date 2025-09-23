@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+
+name: partsunlimited
+metadata:
+  template: partsunlimited@0.0.1-beta
+
+infra:
+  path: ./infra
+
+services:
+  web:
+    project: ./PartsUnlimited-net8/src/PartsUnlimitedWebsite/PartsUnlimitedWebsite.csproj
+    host: appservice
+    language: dotnet
+    resourceName: web
+    dist: ./PartsUnlimited-net8/src/PartsUnlimitedWebsite/bin/Release/net8.0/publish

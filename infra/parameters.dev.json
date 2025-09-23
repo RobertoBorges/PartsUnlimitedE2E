@@ -1,0 +1,29 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "value": "eastus"
+    },
+    "environmentName": {
+      "value": "dev"
+    },
+    "resourceNameSuffix": {
+      "value": "[uniqueString(resourceGroup().id)]"
+    },
+    "sqlAdminUsername": {
+      "value": "partsunlimitedadmin"
+    },
+    "sqlAdminPassword": {
+      "reference": {
+        "keyVault": {
+          "id": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{existingKeyVaultName}"
+        },
+        "secretName": "SqlAdminPassword"
+      }
+    },
+    "tenantId": {
+      "value": "[subscription().tenantId]"
+    }
+  }
+}
